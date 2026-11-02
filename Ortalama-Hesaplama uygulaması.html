@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTK Akademi - Bölüm Ödevi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+        }
+        .result-box {
+            background: #eef2f3;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>BTK Akademi JavaScript Bölüm Ödevi</h2>
+        
+        <!-- 1. Soru Çıktı Alanı -->
+        <div id="soru1-sonuc" class="result-box"></div>
+
+        <!-- 2. Soru Çıktı Alanı -->
+        <div id="soru2-sonuc" class="result-box"></div>
+    </div>
+
+    <script>
+        // --- 1. SORU: Vize ve Final Notu İle Geçti / Kaldı Hesabı[span_0](start_span)[span_0](end_span) ---
+        let vize1 = 60;
+        let vize2 = 70;
+        let final = 50;
+
+        let vizeOrtalama = (vize1 + vize2) / 2;
+        let genelNot = (vizeOrtalama * 0.4) + (final * 0.6);
+
+        let sonuc1HTML = "<strong>1. Soru (Geçti/Kaldı Durumu):</strong><br>";
+        if (genelNot < 50) {
+            sonuc1HTML += `Not: ${genelNot} - Kaldı`;
+        } else {
+            sonuc1HTML += `Not: ${genelNot} - Geçti`;
+        }
+
+        // Sonucu HTML sayfasına yazdırıyoruz
+        document.getElementById("soru1-sonuc").innerHTML = sonuc1HTML;
+
+
+        // --- 2. SORU: Hava Sıcaklığı Durum Kontrolü[span_1](start_span)[span_1](end_span) ---
+        let sicaklik = 18;
+        let havaDurumuMesaji = "";
+
+        if (sicaklik < 0) {
+            havaDurumuMesaji = "Donucu";
+        } else if (sicaklik < 15) {
+            havaDurumuMesaji = "Soğuk";
+        } else if (sicaklik < 25) {
+            havaDurumuMesaji = "Ilık";
+        } else {
+            havaDurumuMesaji = "Sıcak";
+        }
+
+        let sonuc2HTML = `<strong>2. Soru (Hava Sıcaklığı [${sicaklik}°C]):</strong><br>${havaDurumuMesaji}`;
+        
+        // Sonucu HTML sayfasına yazdırıyoruz
+        document.getElementById("soru2-sonuc").innerHTML = sonuc2HTML;
+    </script>
+
+</body>
+</html>

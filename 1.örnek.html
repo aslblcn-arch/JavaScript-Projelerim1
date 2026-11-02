@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Operatörleri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+        .kutu {
+            background-color: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        h1 { color: #333333; }
+        h2 { color: #0066cc; }
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover { background-color: #004c99; }
+        #sonuc {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eee;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="kutu">
+        <h1>JavaScript Operatörleri</h1>
+        <h2>Bilgilerini Gir</h2>
+        <label>Yaş:</label>
+        <input type="number" id="yas" placeholder="Yaşınızı Giriniz">
+        <br>
+        <label>Puan:</label>
+        <input type="number" id="puan" placeholder="Puanınızı Giriniz">
+        <br>
+        <label>Ehliyet:</label>
+        <select id="ehliyet">
+            <option value="true">Var</option>
+            <option value="false">Yok</option>
+        </select>
+        <br><br>
+        <button onclick="Kontrolet()">Kontrol Et</button>
+        <div id="sonuc"></div>
+    </div>
+
+    <script>
+        function Kontrolet() {
+            // HTML'den değerleri alıyoruz
+            let yas = Number(document.getElementById("yas").value);
+            let puan = Number(document.getElementById("puan").value);
+            let ehliyet = document.getElementById("ehliyet").value === "true";
+
+            let sonuc = "";
+
+            // Karşılaştırma operatörleri
+            sonuc += "<h2>Karşılaştırma Operatörleri</h2>";
+            sonuc += "yas == 20 -> " + (yas == 20) + "<br>";
+            sonuc += "yas === 20 -> " + (yas === 20) + "<br>";
+            sonuc += "yas != 18 -> " + (yas != 18) + "<br>";
+            sonuc += "yas !== 20 -> " + (yas !== 20) + "<br>";
+            sonuc += "yas > 18 -> " + (yas > 18) + "<br>";
+            sonuc += "yas < 30 -> " + (yas < 30) + "<br>";
+            sonuc += "yas >= 18 -> " + (yas >= 18) + "<br>";
+            sonuc += "yas <= 30 -> " + (yas <= 30) + "<br>";
+
+            // Mantıksal operatörler
+            sonuc += "<h2>Mantıksal Operatörler</h2>";
+            sonuc += "yas >= 18 && ehliyet === true -> " + (yas >= 18 && ehliyet) + "<br>";
+            sonuc += "yas < 18 || ehliyet === true -> " + (yas < 18 || ehliyet) + "<br>";
+            sonuc += "!ehliyet -> " + (!ehliyet) + "<br>";
+
+            // Sonuç kısmı
+            sonuc += "<h2>Sonuç</h2>";
+            if (yas >= 18 && ehliyet) {
+                sonuc += "<strong>Ehliyet şartını sağlıyorsunuz. Araba kullanabilirsiniz.</strong><br>";
+            } else {
+                sonuc += "<strong>Ehliyet şartını sağlamıyorsunuz. Araba kullanamazsınız.</strong><br>";
+            }
+
+            if (puan >= 50 && puan <= 100) {
+                sonuc += "<strong>Puanınız geçerli ve başarılı.</strong>";
+            } else if (puan >= 0 && puan < 50) {
+                sonuc += "<p>Puanınız 50'den küçük.</p>";
+            } else {
+                sonuc += "<p>Puanınız geçersiz.</p>";
+            }
+
+            document.getElementById("sonuc").innerHTML = sonuc;
+        }
+    </script>
+</body>
+</html>

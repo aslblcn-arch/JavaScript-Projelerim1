@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function describe(user) {
+  if (!user.loggedIn) return "Girişe yönlendir";
+  if (user.role === "admin") return "Yönetici panelini göster";
+  return "Kullanıcı panosunu göster";
+}
+
+alert(describe({ loggedIn: true, role: "admin" }));
+alert(describe({ loggedIn: false }));
+
+    </script>
+</body>
+</html>

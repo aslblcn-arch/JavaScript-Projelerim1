@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelime ve Not Kartları</title>
+</head>
+<body>
+
+    <h2>🎴 Not ve Kelime Kartları</h2>
+    
+    <div>
+        <input type="text" id="onYuzInput" placeholder="Ön Yüz (Soru / Kelime)...">
+        <input type="text" id="arkaYuzInput" placeholder="Arka Yüz (Cevap / Anlam)...">
+        <button onclick="kartEkle()">Kart Ekle</button>
+    </div>
+
+    <hr>
+
+    <h3>Kartlarım</h3>
+    <ul id="kartListesi"></ul>
+
+    <script>
+        let kartlar = JSON.parse(localStorage.getItem("kartlar")) || [];
+
+        z
+        listeyiCiz();
+
+
+        function kartEkle() {
+            const onYuzInput = document.getElementById("onYuzInput");
+            const arkaYuzInput = document.getElementById("arkaYuzInput");
+            
+            const onYuz = onYuzInput.value.trim();
+            const arkaYuz = arkaYuzInput.value.trim();
+
+            if (onYuz === "" || arkaYuz === "") {
+                alert("Lütfen her iki alanı da doldurun!");
+                return;
+            }
+
+           
+            kartlar.push({ onYuz: onYuz, arkaYuz: arkaYuz, gosterildi: false });
+            
+            // Girdileri temizle ve ekranı güncelle
+            onYuzInput.value = "";
+            arkaYuzInput.value = "";
+            kaydetVeCiz();
+        }
+
+        
+        function kartCevir(index) {
+            kartlar[index].gosterildi = !kartlar[index].gosterildi;
+            kaydetVeCiz();
+        }
+
+       
+        function kartSil(index, e) {
+            e.stopPropagation(); // Tıklamanın kartı çevirmesini engeller
+            kartlar.splice(index, 1);
+            kaydetVeCiz();
+        }
+
+        
+        function kaydetVeCiz() {
+            localStorage.setItem("kartlar", JSON.stringify(kartlar));
+            listeyiCiz();
+        }
+
+   
+        function listeyiCiz() {
+            const liste = document.getElementById("kartListesi");
+            liste.innerHTML = "";
+
+            kartlar.forEach((kart, index) => {
+                const li = document.createElement("li");
+                li.style.cursor = "pointer";
+                li.style.margin = "10px 0";
+                li.style.padding = "8px";
+                li.style.border = "1px solid gray";
+                
+              
+                let metin = kart.gosterildi ? `Cevap: ${kart.arkaYuz}` : `Soru: ${kart.onYuz} (Cevap için tıkla)`;
+                
+                li.onclick = () => kartCevir(index);
+                li.innerHTML = `
+                    <span>${metin}</span>
+                    <button onclick="kartSil(${index}, event)">Sil</button>
+                `;
+                
+                liste.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

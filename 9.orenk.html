@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const user = { loggerIn: true, role: "admin"};
+
+        if( user.loggerIn) {
+            if(user.role === "admin") {
+            alert("Yönetici panelini göster");
+
+        }else {
+            alert(" Kullanici panelini göster");
+        }
+     } else {
+        alert ("Giriş sayfasina yönlendir");
+        }
+    </script>
+</body>
+</html>

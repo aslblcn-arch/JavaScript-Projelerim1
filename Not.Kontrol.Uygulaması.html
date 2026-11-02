@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Basit Görev Takip</title>
+</head>
+<body>
+
+    <h2>Ödev Takip</h2>
+    
+    <div>
+        <input type="text" id="gorevInput" placeholder="Görev girin...">
+        <button onclick="gorevEkle()">Ekle</button>
+    </div>
+
+    <ul id="gorevListesi"></ul>
+
+    <script>
+        let gorevler = JSON.parse(localStorage.getItem("gorevler")) || [];
+        listeyiCiz();
+
+        function gorevEkle() {
+            const input = document.getElementById("gorevInput");
+            const metin = input.value.trim();
+            if (metin === "") return;
+
+            gorevler.push({ text: metin, tamamlandi: false });
+            input.value = "";
+            kaydetVeCiz();
+        }
+
+        function durumDegistir(index) {
+            gorevler[index].tamamlandi = !gorevler[index].tamamlandi;
+            kaydetVeCiz();
+        }
+
+        function gorevSil(index, e) {
+            e.stopPropagation();
+            gorevler.splice(index, 1);
+            kaydetVeCiz();
+        }
+
+        function kaydetVeCiz() {
+            localStorage.setItem("gorevler", JSON.stringify(gorevler));
+            listeyiCiz();
+        }
+
+        function listeyiCiz() {
+            const liste = document.getElementById("gorevListesi");
+            liste.innerHTML = "";
+
+            gorevler.forEach((g, index) => {
+                const li = document.createElement("li");
+                li.style.cursor = "pointer";
+                if (g.tamamlandi) {
+                    li.style.textDecoration = "line-through";
+                    li.style.color = "gray";
+                }
+                
+                li.onclick = () => durumDegistir(index);
+                li.innerHTML = `
+                    <span>${g.text}</span>
+                    <button onclick="gorevSil(${index}, event)">Sil</button>
+                `;
+                liste.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>

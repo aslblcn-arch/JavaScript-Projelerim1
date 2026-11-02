@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Döngü Performans Testi</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        .sonuc-alani { margin-top: 20px; font-size: 18px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <h2>Döngü Hız ve Performans Testi (1'den 5 Milyona)</h2>
+    <button onclick="donguleriTestEt()">Testi Başlat</button>
+
+    <div id="sonuc" class="sonuc-alani"></div>
+
+    <script>
+        function donguleriTestEt() {
+            let limit = 5000000;
+            let sonucDiv = document.getElementById("sonuc");
+            sonucDiv.innerHTML = "Test yapılıyor, lütfen bekleyin...";
+
+            // 1. FOR DÖNGÜSÜ TESTİ
+            let baslangicFor = performance.now();
+            let toplamFor = 0;
+            for (let i = 1; i <= limit; i++) {
+                toplamFor += i;
+            }
+            let bitisFor = performance.now();
+            let sureFor = bitisFor - baslangicFor;
+
+            // 2. WHILE DÖNGÜSÜ TESTİ
+            let baslangicWhile = performance.now();
+            let toplamWhile = 0;
+            let j = 1;
+            while (j <= limit) {
+                toplamWhile += j;
+                j++;
+            }
+            let bitisWhile = performance.now();
+            let sureWhile = bitisWhile - baslangicWhile;
+
+            // 3. DO-WHILE DÖNGÜSÜ TESTİ
+            let baslangicDoWhile = performance.now();
+            let toplamDoWhile = 0;
+            let k = 1;
+            do {
+                toplamDoWhile += k;
+                k++;
+            } while (k <= limit);
+            let bitisDoWhile = performance.now();
+            let sureDoWhile = bitisDoWhile - baslangicDoWhile;
+
+            // Sonuçları ekrana yazdırma
+            sonucDiv.innerHTML = `
+                <strong>Ölçüm Sonuçları (5 Milyon Adım):</strong><br>
+                - <strong>For Döngüsü:</strong> ${sureFor.toFixed(2)} milisaniye<br>
+                - <strong>While Döngüsü:</strong> ${sureWhile.toFixed(2)} milisaniye<br>
+                - <strong>Do-While Döngüsü:</strong> ${sureDoWhile.toFixed(2)} milisaniye<br>
+            `;
+        }
+    </script>
+
+</body>
+</html>
